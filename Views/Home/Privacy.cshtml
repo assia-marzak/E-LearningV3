@@ -1,6 +1,63 @@
 ﻿@{
     ViewData["Title"] = "Privacy Policy";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+@{
+    var lang = (ViewData["Lang"] as string) ?? "fr";
+}
+
+<section class="policy-hero py-5 bg-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">@((lang.StartsWith("fr"))? "Politique de confidentialité": "Privacy Policy")</h1>
+                <p class="lead text-muted mb-4">@((lang.StartsWith("fr"))? "Votre vie privée compte pour nous. Cette page explique quelles données nous collectons, pourquoi et comment nous les utilisons." : "Your privacy matters to us. This page explains what data we collect, why and how we use it.")</p>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <a asp-action="DownloadPrivacyPdf" asp-route-lang="fr" class="btn btn-outline-secondary me-2">PDF FR</a>
+                <a asp-action="DownloadPrivacyPdf" asp-route-lang="en" class="btn btn-outline-secondary me-2">PDF EN</a>
+                <a asp-action="DataRequest" class="btn btn-cta-lg">Demande de données</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <h3>@((lang.StartsWith("fr"))? "Résumé rapide": "Summary")</h3>
+            <p class="text-muted">@((lang.StartsWith("fr"))? "Nous collectons uniquement les informations nécessaires pour fournir le service (compte, progression, paiements éventuels). Nous ne vendons pas vos données." : "We collect only the information necessary to provide the service (account, progress, payments if any). We do not sell your data.")</p>
+
+            <div class="accordion" id="privacyAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">@((lang.StartsWith("fr"))? "Données que nous collectons" : "Data we collect")</button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#privacyAccordion">
+                        <div class="accordion-body">
+                            <ul>
+                                <li>@((lang.StartsWith("fr"))? "Identifiants de compte (nom, email)" : "Account identifiers (name, email)")</li>
+                                <li>@((lang.StartsWith("fr"))? "Historique de cours et progression" : "Course history and progress")</li>
+                                <li>@((lang.StartsWith("fr"))? "Logs anonymisés pour l'amélioration du service" : "Anonymized usage logs to improve service")</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <aside class="col-lg-4">
+            <div class="policy-card p-4 shadow-sm rounded">
+                <h5 class="mb-2">@((lang.StartsWith("fr"))? "Points clés" : "Key points")</h5>
+                <ul class="list-unstyled small text-muted">
+                    <li>@((lang.StartsWith("fr"))? "Collecte minimale" : "Minimal collection")</li>
+                    <li>@((lang.StartsWith("fr"))? "Pas de revente" : "No resale")</li>
+                    <li>@((lang.StartsWith("fr"))? "Export & suppression disponibles" : "Export & deletion available")</li>
+                </ul>
+                <hr />
+                <h6>@((lang.StartsWith("fr"))? "Contact" : "Contact")</h6>
+                <p class="small text-muted">privacy@e-learning.local</p>
+            </div>
+        </aside>
+    </div>
+</main>

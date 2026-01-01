@@ -1,0 +1,44 @@
+@model E_LearningV3.Models.DataRequestModel
+
+@{
+    ViewData["Title"] = "Data Request";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm p-4">
+                <h3 class="mb-3">Demande de données</h3>
+                <form asp-action="DataRequest" method="post">
+                    <input asp-for="Language" type="hidden" />
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label">Nom complet</label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="RequestType" class="form-label">Type de demande</label>
+                        <select asp-for="RequestType" class="form-select">
+                            <option value="export">Export des données</option>
+                            <option value="delete">Suppression</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Message" class="form-label">Message (optionnel)</label>
+                        <textarea asp-for="Message" class="form-control" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Envoyer la demande</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

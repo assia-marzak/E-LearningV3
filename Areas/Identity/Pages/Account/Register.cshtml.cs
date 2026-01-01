@@ -118,10 +118,18 @@ namespace E_LearningV3.Areas.Identity.Pages.Account
         }
 
 
-        public async Task OnGetAsync(string returnUrl = null)
+        public async Task OnGetAsync(string returnUrl = null, string role = null)
         {
             ReturnUrl = returnUrl;
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
+
+            // Ensure Role is captured when navigating from ChooseRole (querystring asp-route-role)
+            if (!string.IsNullOrEmpty(role))
+            {
+                Role = role;
+            }
+
+            _logger.LogInformation($"Register page loaded. Role parameter: {Role ?? "(none)"}");
         }
 
         public async Task<IActionResult> OnPostAsync(string returnUrl = null)

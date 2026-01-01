@@ -1,22 +1,54 @@
 ﻿@page
 @model ChooseRoleModel
 @{
-    ViewData["Title"] = "Choose Role";
+    ViewData["Title"] = "Choisir un rôle";
 }
 
-<div class="text-center">
-    <h2>@ViewData["Title"]</h2>
-    <p class="lead">Select your role to continue registration:</p>
+<section class="choose-hero py-5">
+    <div class="container">
+        <div class="text-center mb-4 reveal">
+            <h1 class="display-4 fw-bold">Rejoignez E_Learning</h1>
+            <p class="lead text-muted">Choisissez un rôle pour continuer l'inscription et accéder à des parcours adaptés.</p>
+        </div>
 
-    <a asp-page="./Register"
-       asp-route-role="Prof"
-       class="btn btn-primary btn-lg mx-2">
-        Become a Prof
-    </a>
+        <div class="row justify-content-center g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100 role-card role-prof text-center p-4 reveal">
+                    <img src="/images/roles/teacher.svg" alt="Prof" style="width:120px;height:120px;margin:auto;" loading="lazy" />
+                    <h3 class="h5 mt-3">Devenir Prof</h3>
+                    <p class="text-muted">Créez des cours attractifs et monétisez votre expertise.</p>
+                    <a asp-page="./Register" asp-route-role="Prof" class="btn btn-primary btn-lg rounded-pill mt-3">Commencer</a>
+                </div>
+            </div>
 
-    <a asp-page="./Register"
-       asp-route-role="Student"
-       class="btn btn-secondary btn-lg mx-2">
-        Become a Student
-    </a>
-</div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card shadow-sm h-100 role-card role-student text-center p-4 reveal">
+                    <img src="/images/roles/student.svg" alt="Student" style="width:120px;height:120px;margin:auto;" loading="lazy" />
+                    <h3 class="h5 mt-3">Devenir Étudiant</h3>
+                    <p class="text-muted">Accédez à des milliers de cours et progressez à votre rythme.</p>
+                    <a asp-page="./Register" asp-route-role="Student" class="btn btn-outline-primary btn-lg rounded-pill mt-3">Commencer</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center mt-4 reveal">
+            <div class="col-12 col-md-8">
+                <ul class="list-unstyled d-flex justify-content-around text-muted mb-0">
+                    <li><strong>✓</strong> Parcours personnalisés</li>
+                    <li><strong>✓</strong> Certificats</li>
+                    <li><strong>✓</strong> Support et communauté</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+  <script>
+    // Small reveal for choose role page
+    window.addEventListener('load', function(){
+      document.querySelectorAll('.reveal').forEach(e => e.classList.add('is-visible'));
+    });
+  </script>
+}

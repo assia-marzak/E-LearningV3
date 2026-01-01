@@ -1,0 +1,11 @@
+@{
+    ViewData["Title"] = "Data Request Received";
+}
+<div class="container py-5">
+    <div class="card p-4 shadow-sm">
+        <h3>Demande reçue</h3>
+        <p>Votre demande a été enregistrée. Identifiant de la demande : <strong>@ViewData["RequestId"]</strong></p>
+        <p>Nous vous répondrons par email.</p>
+        <a asp-action="Index" class="btn btn-outline-primary">Retour à l'accueil</a>
+    </div>
+</div>
