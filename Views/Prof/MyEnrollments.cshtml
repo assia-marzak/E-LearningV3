@@ -1,39 +1,352 @@
-﻿@model IEnumerable<E_LearningV3.Models.Course>
+﻿@model IEnumerable<E_LearningV3.Models.Enrollment>
 
-<div class="container mt-5">
-    <h2 class="mb-4">Instructor Dashboard: My Enrollments</h2>
+@{
+    ViewData["Title"] = "My Enrollments";
+    var courses = ViewBag.Courses as List<E_LearningV3.Models.Course> ?? new List<E_LearningV3.Models.Course>();
+    var enrollments = ViewBag.Enrollments as List<E_LearningV3.Models.Enrollment> ?? Model.ToList();
+    
+    // Calculate statistics
+    var totalStudents = enrollments.Select(e => e.StudentId).Distinct().Count();
+    var activeNow = enrollments
+        .Where(e => e.Student != null && e.Student.Scores != null && e.Student.Scores.Any(s => s.PassedAt > DateTime.UtcNow.AddHours(-24)))
+        .Select(e => e.StudentId)
+        .Distinct()
+        .Count();
+    var avgCompletion = enrollments.Any() ? (int)enrollments.Average(e => e.ProgressPercentage) : 0;
+    var topCourse = enrollments
+        .GroupBy(e => e.CourseId)
+        .OrderByDescending(g => g.Count())
+        .FirstOrDefault()?
+        .FirstOrDefault()?.Course;
+}
 
-    <div class="row">
-        @foreach (var course in Model)
-        {
-            <div class="col-md-4 mb-4">
-                <div class="card h-100 shadow-sm">
-                    <div class="card-body">
-                        <h5 class="card-title text-primary">@course.CourseName</h5>
-                        <p class="card-text text-muted small">
-                            @(course.Description.Length > 100 ? course.Description.Substring(0, 100) + "..." : course.Description)
-                        </p>
+<link rel="stylesheet" href="~/css/professor.css" asp-append-version="true" />
+
+<div class="instructor-dashboard container">
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div>
+            <h1 class="dashboard-title">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                My Enrollments
+            </h1>
+            <p class="dashboard-subtitle">Manage and monitor your students</p>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row stats-cards g-4 mb-4">
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="stat-card stat-card-blue">
+                <div class="stat-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statTotalStudents">@totalStudents</div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="stat-card stat-card-green">
+                <div class="stat-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statActiveNow">@activeNow</div>
+                    <div class="stat-label">Active Now</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="stat-card stat-card-orange">
+                <div class="stat-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statAvgCompletion">@avgCompletion%</div>
+                    <div class="stat-label">Avg Completion</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+            <div class="stat-card stat-card-purple">
+                <div class="stat-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-value" id="statTopCourse">@(topCourse?.CourseName ?? "N/A")</div>
+                    <div class="stat-label">Top Course</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters Toolbar -->
+    <div class="filters-toolbar card shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-4">
+                    <label class="form-label fw-semibold small text-muted">Search Students</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </span>
+                        <input type="text" 
+                               id="searchInput" 
+                               class="form-control" 
+                               placeholder="Search students by name or email..." />
                     </div>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            Total Students
-                            <span class="badge bg-success rounded-pill">@course.Enrollments.Count</span>
-                        </li>
-                        <li class="list-group-item d-flex justify-content-between align-items-center">
-                            Completion Rate
-                            @{
-                                var completed = course.Enrollments.Count(e => e.CompletionStatus == "Completed");
-                                var total = course.Enrollments.Count;
-                                var rate = total > 0 ? (completed * 100 / total) : 0;
-                            }
-                            <span class="text-muted small">@rate%</span>
-                        </li>
-                    </ul>
-                    <div class="card-footer bg-transparent border-top-0">
-                        <a asp-controller="Courses" asp-action="Edit" asp-route-id="@course.CourseId" class="btn btn-outline-primary btn-sm w-100">Manage Course</a>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-semibold small text-muted">Filter by Course</label>
+                    <select id="courseFilter" class="form-select">
+                        <option value="">All Courses</option>
+                        @foreach (var course in courses)
+                        {
+                            <option value="@course.CourseId">@course.CourseName</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label fw-semibold small text-muted">Filter by Status</label>
+                    <select id="statusFilter" class="form-select">
+                        <option value="">All</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-2">
+                    <div class="d-flex gap-2">
+                        <button type="button" id="exportBtn" class="btn btn-outline-primary flex-fill" title="Export to CSV">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                        </button>
+                        <button type="button" id="refreshBtn" class="btn btn-outline-secondary" title="Refresh">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <polyline points="1 20 1 14 7 14"></polyline>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                        </button>
                     </div>
                 </div>
             </div>
-        }
+        </div>
+    </div>
+
+    <!-- Main Table -->
+    <div class="table-responsive">
+        <table class="table enrollments-table table-hover">
+            <thead class="table-header">
+                <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Enrollment Date</th>
+                    <th>Progress</th>
+                    <th>Last Activity</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="enrollmentsTableBody">
+                @foreach (var enrollment in enrollments)
+                {
+                    var lastActivity = enrollment.Student?.Scores
+                        ?.Where(s => s.Quiz?.Chapter?.CourseId == enrollment.CourseId)
+                        ?.OrderByDescending(s => s.PassedAt)
+                        ?.FirstOrDefault();
+                    
+                    var lastActivityText = "Never";
+                    if (lastActivity != null)
+                    {
+                        var timeDiff = DateTime.UtcNow - lastActivity.PassedAt;
+                        if (timeDiff.TotalHours < 1)
+                            lastActivityText = "Just now";
+                        else if (timeDiff.TotalHours < 24)
+                            lastActivityText = $"{(int)timeDiff.TotalHours} hours ago";
+                        else
+                            lastActivityText = $"{(int)timeDiff.TotalDays} days ago";
+                    }
+
+                    var isActive = lastActivity != null && lastActivity.PassedAt > DateTime.UtcNow.AddHours(-24);
+                    var statusClass = enrollment.CompletionStatus == "Completed" ? "completed" : 
+                                     (isActive ? "active" : "inactive");
+
+                    <tr class="enrollment-row" 
+                        data-student-id="@enrollment.StudentId" 
+                        data-course-id="@enrollment.CourseId"
+                        data-status="@statusClass"
+                        data-course-name="@enrollment.CourseId"
+                        data-student-name="@(enrollment.Student?.User?.FullName?.ToLower() ?? "")"
+                        data-student-email="@(enrollment.Student?.User?.Email?.ToLower() ?? "")">
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/150?img=@enrollment.StudentId" 
+                                     alt="@(enrollment.Student?.User?.FullName ?? "Student")" 
+                                     class="student-avatar me-3"
+                                     onerror="this.src='https://ui-avatars.com/api/?name=@(enrollment.Student?.User?.FullName ?? "Student")&background=0d6efd&color=fff'">
+                                <div>
+                                    <div class="fw-semibold">@(enrollment.Student?.User?.FullName ?? "Unknown Student")</div>
+                                    <div class="text-muted small">@(enrollment.Student?.User?.Email ?? "No email")</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="course-thumbnail me-2">
+                                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <rect width="40" height="40" fill="url(#courseGrad@(enrollment.CourseId))"/>
+                                        <defs>
+                                            <linearGradient id="courseGrad@(enrollment.CourseId)" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#0d6efd;stop-opacity:0.8" />
+                                                <stop offset="100%" style="stop-color:#6610f2;stop-opacity:0.8" />
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="fw-semibold small">@enrollment.Course.CourseName</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="text-muted">@enrollment.EnrollmentDate.ToString("yyyy-MM-dd")</span>
+                        </td>
+                        <td>
+                            <div class="progress-wrapper">
+                                <div class="progress progress-modern" style="height: 8px;">
+                                    <div class="progress-bar @(enrollment.ProgressPercentage >= 100 ? "bg-success" : enrollment.ProgressPercentage >= 50 ? "bg-info" : "bg-warning")" 
+                                         role="progressbar" 
+                                         style="width: @enrollment.ProgressPercentage%"
+                                         aria-valuenow="@enrollment.ProgressPercentage" 
+                                         aria-valuemin="0" 
+                                         aria-valuemax="100">
+                                    </div>
+                                </div>
+                                <span class="progress-text">@enrollment.ProgressPercentage%</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="last-activity @(isActive ? "text-success" : "text-muted")">
+                                @if (isActive)
+                                {
+                                    <span class="badge bg-success-subtle text-success">●</span>
+                                }
+                                @lastActivityText
+                            </span>
+                        </td>
+                        <td>
+                            <div class="d-flex justify-content-end gap-2">
+                                <button class="btn btn-sm btn-action btn-view" 
+                                        data-student-id="@enrollment.StudentId" 
+                                        data-course-id="@enrollment.CourseId"
+                                        title="View Details">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-sm btn-action btn-message" 
+                                        data-student-id="@enrollment.StudentId"
+                                        data-student-email="@(enrollment.Student?.User?.Email ?? "")"
+                                        title="Send Message">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </button>
+                                <button class="btn btn-sm btn-action btn-stats" 
+                                        data-student-id="@enrollment.StudentId" 
+                                        data-course-id="@enrollment.CourseId"
+                                        title="View Statistics">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" style="display: none;">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="text-muted mb-3">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <h4 class="text-muted">No enrollments found</h4>
+        <p class="text-muted">Try adjusting your filters</p>
     </div>
 </div>
+
+<!-- Student Detail Modal -->
+<div class="modal fade" id="studentModal" tabindex="-1" aria-labelledby="studentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="studentModalLabel">Student Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="studentModalBody">
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="sendMessageFromModal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    Send Message
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/enrollments.js" asp-append-version="true"></script>
+}

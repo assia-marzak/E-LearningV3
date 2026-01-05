@@ -1,72 +1,128 @@
 ﻿@model E_LearningV3.Models.Course
 
 @{
-    ViewData["Title"] = "Edit Course";
+    ViewData["Title"] = "Manage Course";
 }
 
-<h1>Edit Course</h1>
-
-<hr />
-
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <!-- Hidden field for CourseId -->
-            <input type="hidden" asp-for="CourseId" />
-
-            <div class="form-group mb-3">
-                <label asp-for="CourseName" class="control-label"></label>
-                <input asp-for="CourseName" class="form-control" />
-                <span asp-validation-for="CourseName" class="text-danger"></span>
-            </div>
-
-            <div class="form-group mb-3">
-                <label asp-for="Description" class="control-label"></label>
-                <textarea asp-for="Description" class="form-control"></textarea>
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <input type="submit" value="Save Course" class="btn btn-primary" />
-                <a asp-action="MyCourses" class="btn btn-secondary ms-2">Cancel</a>
-            </div>
-        </form>
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mb-1">Manage Course</h1>
+            <p class="text-muted mb-0">Edit course details and manage content</p>
+        </div>
+        <a asp-action="MyCourses" class="btn btn-outline-secondary">
+            ← Back to My Courses
+        </a>
     </div>
-</div>
 
-<hr />
+    <!-- Course Information Card -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white border-bottom">
+            <h3 class="mb-0">Course Information</h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-<h3>Chapters</h3>
+                <input type="hidden" asp-for="CourseId" />
 
-<p>
-    <a asp-controller="Chapters" asp-action="Create" asp-route-courseId="@Model.CourseId" class="btn btn-success mb-3">
-        Add New Chapter
-    </a>
-</p>
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="CourseName" class="form-label fw-semibold">Course Name</label>
+                        <input asp-for="CourseName" class="form-control" />
+                        <span asp-validation-for="CourseName" class="text-danger"></span>
+                    </div>
 
-@if (Model.Chapters != null && Model.Chapters.Any())
-{
-    <div class="list-group">
-        @foreach (var chap in Model.Chapters)
-        {
-            <div class="list-group-item d-flex justify-content-between align-items-center">
-                <span>@chap.Title</span>
-                <span>
-                    <a asp-controller="Chapters" asp-action="Edit" asp-route-id="@chap.ChapId" class="btn btn-sm btn-warning me-1">Edit</a>
-                    <a asp-controller="Chapters" asp-action="Delete" asp-route-id="@chap.ChapId" class="btn btn-sm btn-danger">Delete</a>
-                </span>
-            </div>
-        }
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Description" class="form-label fw-semibold">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                        </svg>
+                        Save Course
+                    </button>
+                    <a asp-action="MyCourses" class="btn btn-outline-secondary px-4">Cancel</a>
+                </div>
+            </form>
+        </div>
     </div>
-}
-else
-{
-    <div class="alert alert-info">
-        No chapters yet. Click "Add New Chapter" to start building your course.
+
+    <!-- Chapters Section -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Chapters</h3>
+            <a asp-controller="Chapters" asp-action="Create" asp-route-courseId="@Model.CourseId" class="btn btn-success">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add New Chapter
+            </a>
+        </div>
+        <div class="card-body">
+            @if (Model.Chapters != null && Model.Chapters.Any())
+            {
+                <div class="list-group">
+                    @foreach (var chap in Model.Chapters)
+                    {
+                        <div class="list-group-item d-flex justify-content-between align-items-center border-0 border-bottom">
+                            <div class="d-flex align-items-center">
+                                <div class="me-3">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-primary">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0">@chap.Title</h5>
+                                    <small class="text-muted">Chapter ID: @chap.ChapId</small>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Chapters" asp-action="Edit" asp-route-id="@chap.ChapId" class="btn btn-sm btn-outline-primary">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                    Manage
+                                </a>
+                                <a asp-controller="Chapters" asp-action="Delete" asp-route-id="@chap.ChapId" class="btn btn-sm btn-outline-danger">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    </svg>
+                                    Delete
+                                </a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info border-0">
+                    <div class="d-flex align-items-center">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <div>
+                            <strong>No chapters yet.</strong> Click "Add New Chapter" to start building your course content.
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
     </div>
-}
 
 <hr />
 

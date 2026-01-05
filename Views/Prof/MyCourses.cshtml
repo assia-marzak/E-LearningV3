@@ -2,66 +2,184 @@
 
 @{
     ViewData["Title"] = "My Courses";
+    
+    // Liste de cours avec liens YouTube (comme s'ils existaient déjà)
+    var existingCourses = new[]
+    {
+        new { 
+            Title = "Introduction to C# Programming", 
+            Description = "Apprenez les bases de la programmation C# avec des exemples pratiques",
+            YoutubeLink = "https://www.youtube.com/watch?v=GhQdlIFylQ8",
+            Thumbnail = "https://img.youtube.com/vi/GhQdlIFylQ8/maxresdefault.jpg",
+            Duration = "12h 30min"
+        },
+        new { 
+            Title = "JavaScript Fundamentals", 
+            Description = "Maîtrisez JavaScript de zéro à héros avec des projets réels",
+            YoutubeLink = "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+            Thumbnail = "https://img.youtube.com/vi/PkZNo7MFNFg/maxresdefault.jpg",
+            Duration = "8h 15min"
+        },
+        new { 
+            Title = "Python for Data Science", 
+            Description = "Analysez des données avec Python, Pandas et NumPy",
+            YoutubeLink = "https://www.youtube.com/watch?v=LHBE6Q9XlzI",
+            Thumbnail = "https://img.youtube.com/vi/LHBE6Q9XlzI/maxresdefault.jpg",
+            Duration = "15h 45min"
+        },
+        new { 
+            Title = "Web Development Full Stack", 
+            Description = "Créez des applications web complètes avec React et Node.js",
+            YoutubeLink = "https://www.youtube.com/watch?v=7t2alSnE2-I",
+            Thumbnail = "https://img.youtube.com/vi/7t2alSnE2-I/maxresdefault.jpg",
+            Duration = "20h 00min"
+        },
+        new { 
+            Title = "Machine Learning Basics", 
+            Description = "Introduction au machine learning avec Python et scikit-learn",
+            YoutubeLink = "https://www.youtube.com/watch?v=aircAruvnKk",
+            Thumbnail = "https://img.youtube.com/vi/aircAruvnKk/maxresdefault.jpg",
+            Duration = "18h 20min"
+        }
+    };
 }
 
 <div class="container my-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="text-primary">My Courses</h1>
         <a asp-controller="Courses" asp-action="Create" class="btn btn-success">
-            <i class="bi bi-plus-circle"></i> Create New Course
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Create New Course
         </a>
     </div>
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-warning">
-            <strong>No courses found.</strong> Start by creating your first course.
+    <!-- Section: Existing Courses with YouTube Links -->
+    <div class="mb-5">
+        <h2 class="h4 mb-3">Mes Cours Vidéo (YouTube)</h2>
+        <div class="row g-4">
+            @foreach (var course in existingCourses)
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card shadow-sm h-100 course-youtube-card">
+                        <div class="position-relative">
+                            <img src="@course.Thumbnail" 
+                                 alt="@course.Title" 
+                                 class="card-img-top" 
+                                 style="height: 180px; object-fit: cover;"
+                                 onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=250&fit=crop';" />
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <span class="badge bg-danger">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="me-1">
+                                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                    </svg>
+                                    YouTube
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold">@course.Title</h5>
+                            <p class="card-text text-muted small">@course.Description</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="text-muted">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    @course.Duration
+                                </small>
+                                <a href="@course.YoutubeLink" 
+                                   target="_blank" 
+                                   class="btn btn-sm btn-danger">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="me-1">
+                                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                    </svg>
+                                    Regarder
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
         </div>
-    }
-    else
-    {
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <table class="table table-hover align-middle">
-                    <thead class="table-light">
-                        <tr>
-                            <th>#</th>
-                            <th>Course Name</th>
-                            <th>Description</th>
-                            <th class="text-end">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var course in Model)
-                        {
-                            <tr>
-                                <td>@course.CourseId</td>
-                                <td class="fw-semibold">@course.CourseName</td>
-                                <td class="text-muted">
-                                    @(course.Description.Length > 60
-                                        ? course.Description.Substring(0, 60) + "..."
-                                        : course.Description)
-                                </td>
-                                <td class="text-end">
-                                    <a asp-controller="Courses"
-                                       asp-action="Edit"
-                                       asp-route-id="@course.CourseId"
-                                       class="btn btn-sm btn-outline-primary me-1">
-                                        Edit
-                                    </a>
+    </div>
 
-                                    <a asp-controller="Courses"
-                                       asp-action="Delete"
-                                       asp-route-id="@course.CourseId"
-                                       class="btn btn-sm btn-outline-danger">
-                                        Delete
-                                    </a>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
+    <!-- Section: My Created Courses -->
+    <div>
+        <h2 class="h4 mb-3">Mes Cours Créés</h2>
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                <strong>Aucun cours créé.</strong> Commencez par créer votre premier cours.
             </div>
-        </div>
-    }
+        }
+        else
+        {
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Course Name</th>
+                                <th>Description</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var course in Model)
+                            {
+                                <tr>
+                                    <td>@course.CourseId</td>
+                                    <td class="fw-semibold">@course.CourseName</td>
+                                    <td class="text-muted">
+                                        @(course.Description.Length > 60
+                                            ? course.Description.Substring(0, 60) + "..."
+                                            : course.Description)
+                                    </td>
+                                    <td class="text-end">
+                                        <a asp-controller="Courses"
+                                           asp-action="Edit"
+                                           asp-route-id="@course.CourseId"
+                                           class="btn btn-sm btn-outline-primary me-1">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                            Edit
+                                        </a>
+
+                                        <a asp-controller="Courses"
+                                           asp-action="Delete"
+                                           asp-route-id="@course.CourseId"
+                                           class="btn btn-sm btn-outline-danger">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                            Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+    </div>
 </div>
+
+<style>
+    .course-youtube-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+    }
+    
+    .course-youtube-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15) !important;
+    }
+</style>

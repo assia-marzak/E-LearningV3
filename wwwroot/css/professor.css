@@ -1,0 +1,526 @@
+/* ============================================
+   PROFESSOR DASHBOARD STYLES
+   Coursera-like Design
+   ============================================ */
+
+.instructor-dashboard {
+    padding: 2rem 0;
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    margin-bottom: 2rem;
+}
+
+.dashboard-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0b1220;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+}
+
+.dashboard-subtitle {
+    color: #6b7280;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Statistics Cards */
+.stats-cards {
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-left: 4px solid;
+    height: 100%;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.stat-card-blue {
+    border-left-color: #0d6efd;
+}
+
+.stat-card-green {
+    border-left-color: #10b981;
+}
+
+.stat-card-orange {
+    border-left-color: #f59e0b;
+}
+
+.stat-card-purple {
+    border-left-color: #8b5cf6;
+}
+
+.stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-card-blue .stat-icon {
+    background: rgba(13, 110, 253, 0.1);
+    color: #0d6efd;
+}
+
+.stat-card-green .stat-icon {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.stat-card-orange .stat-icon {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.stat-card-purple .stat-icon {
+    background: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0b1220;
+    line-height: 1;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+/* Filters Toolbar */
+.filters-toolbar {
+    border: none;
+    border-radius: 12px;
+}
+
+.filters-toolbar .card-body {
+    padding: 1.5rem;
+}
+
+.filters-toolbar .form-label {
+    margin-bottom: 0.5rem;
+}
+
+.filters-toolbar .input-group-text {
+    border-right: none;
+    border-color: #e5e7eb;
+}
+
+.filters-toolbar .form-control,
+.filters-toolbar .form-select {
+    border-color: #e5e7eb;
+    border-radius: 8px;
+    padding: 0.625rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.filters-toolbar .form-control:focus,
+.filters-toolbar .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+}
+
+/* Enrollments Table */
+.enrollments-table {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.table-header {
+    background: #f8f9fa;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.table-header th {
+    font-weight: 600;
+    color: #374151;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+    border: none;
+}
+
+.enrollment-row {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.enrollment-row:hover {
+    background: #f9fafb;
+    transform: scale(1.01);
+}
+
+.enrollment-row:last-child {
+    border-bottom: none;
+}
+
+.enrollment-row td {
+    padding: 1.25rem 1rem;
+    vertical-align: middle;
+}
+
+/* Student Avatar */
+.student-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e5e7eb;
+    flex-shrink: 0;
+}
+
+/* Course Thumbnail */
+.course-thumbnail {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* Progress Bar */
+.progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.progress-modern {
+    flex: 1;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    border-radius: 999px;
+    transition: width 0.6s ease;
+}
+
+.progress-text {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+    min-width: 45px;
+    text-align: right;
+}
+
+/* Last Activity */
+.last-activity {
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.badge.bg-success-subtle {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* Action Buttons */
+.btn-action {
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #6b7280;
+    padding: 0.375rem 0.5rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-action:hover {
+    background: #f3f4f6;
+    border-color: #0d6efd;
+    color: #0d6efd;
+    transform: translateY(-2px);
+}
+
+.btn-view:hover {
+    background: rgba(13, 110, 253, 0.1);
+    border-color: #0d6efd;
+    color: #0d6efd;
+}
+
+.btn-message:hover {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.btn-stats:hover {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: #8b5cf6;
+    color: #8b5cf6;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Modal Styles */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1.5rem;
+}
+
+.modal-title {
+    font-weight: 700;
+    color: #0b1220;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid #e5e7eb;
+    padding: 1.5rem;
+}
+
+/* Student Detail Modal Content */
+.student-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 1.5rem;
+}
+
+.student-detail-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0d6efd;
+}
+
+.student-detail-info h4 {
+    margin: 0;
+    color: #0b1220;
+    font-weight: 700;
+}
+
+.student-detail-info p {
+    margin: 0.25rem 0 0 0;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.progress-section,
+.chapters-section,
+.quiz-scores-section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #0b1220;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.chapter-item.completed {
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.chapter-status {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.chapter-status.completed {
+    color: #10b981;
+}
+
+.chapter-status.pending {
+    color: #6b7280;
+}
+
+.quiz-score-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.quiz-score-value {
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+.quiz-score-value.excellent {
+    color: #10b981;
+}
+
+.quiz-score-value.good {
+    color: #0d6efd;
+}
+
+.quiz-score-value.needs-improvement {
+    color: #f59e0b;
+}
+
+/* Responsive Design */
+@media (max-width: 991.98px) {
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .enrollments-table {
+        font-size: 0.875rem;
+    }
+
+    .student-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .btn-action {
+        padding: 0.25rem 0.375rem;
+    }
+
+    .btn-action svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .instructor-dashboard {
+        padding: 1rem 0;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .stat-value {
+        font-size: 1.25rem;
+    }
+
+    .filters-toolbar .card-body {
+        padding: 1rem;
+    }
+
+    .enrollment-row td {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .progress-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .progress-text {
+        min-width: auto;
+    }
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.enrollment-row {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Zebra Striping */
+.enrollment-row:nth-child(even) {
+    background: #fafbfc;
+}
+
+.enrollment-row:nth-child(even):hover {
+    background: #f3f4f6;
+}

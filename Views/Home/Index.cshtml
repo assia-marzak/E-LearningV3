@@ -6,50 +6,43 @@
     ViewData["Title"] = "Home";
 }
 
-<section class="coursera-hero">
+<section class="coursera-hero-modern">
   <div class="container">
     <div class="row align-items-center g-4">
       <div class="col-lg-6">
         <div class="reveal">
-          <div class="hero-subtle">Plateforme d'apprentissage</div>
-          <h1 class="display-4">Apprenez de nouvelles compétences ou perfectionnez celles que vous avez</h1>
-          <p class="lead">Cours créés par des experts, axés projet. Parcourez des parcours, obtenez des certificats et avancez dans votre carrière.</p>
+          <div class="hero-badge-modern">Plateforme d'apprentissage</div>
+          <h1 class="hero-title-modern">Apprenez de nouvelles compétences ou perfectionnez celles que vous avez</h1>
+          <p class="hero-subtitle-modern">Cours créés par des experts, axés projet. Parcourez des parcours, obtenez des certificats et avancez dans votre carrière.</p>
 
-          <form class="hero-search d-flex mt-4" role="search" method="get" action="#">
-            <input name="q" class="form-control me-2" placeholder="Rechercher un cours : ex. Python, UX, Data" aria-label="Search" />
-            <button class="btn btn-cta-lg" type="submit">Rechercher</button>
+          <form class="hero-search-modern d-flex mt-4" role="search" method="get" action="#">
+            <input name="q" class="form-control hero-search-input" placeholder="Rechercher un cours : ex. Python, UX, Data" aria-label="Search" />
+            <button class="btn btn-cta-modern" type="submit">Rechercher</button>
           </form>
 
-          <div class="mt-4 d-flex gap-3 align-items-center">
-            <a asp-area="Identity" asp-page="/Account/ChooseRole" class="btn btn-cta-lg" role="button">Commencer</a>
-            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-secondary">Se connecter</a>
+          <div class="mt-4 d-flex gap-3 align-items-center flex-wrap">
+            <a asp-area="Identity" asp-page="/Account/ChooseRole" class="btn btn-cta-lg-modern" role="button">Commencer</a>
+            <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-modern">Se connecter</a>
           </div>
 
-          <div class="mt-4 text-muted small">Des milliers d'apprenants • Nouveaux cours chaque semaine</div>
+          <div class="mt-4 hero-stats-modern">
+            <span class="stat-item">Des milliers d'apprenants</span>
+            <span class="stat-divider">•</span>
+            <span class="stat-item">Nouveaux cours chaque semaine</span>
+          </div>
         </div>
       </div>
 
       <div class="col-lg-6 reveal">
-        <div id="heroCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel">
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <img src="/images/home/course3.jpg" class="d-block w-100" alt="visual 1" />
-            </div>
-            <div class="carousel-item">
-              <img src="/images/home/course4.jpg" class="d-block w-100" alt="visual 2" />
-            </div>
-            <div class="carousel-item">
-              <img src="/images/home/course2.jpg" class="d-block w-100" alt="visual 3" />
-            </div>
-          </div>
-          <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Previous</span>
-          </button>
-          <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Next</span>
-          </button>
+        <div class="hero-visual-modern">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop" 
+               alt="Étudiants apprenant en ligne sur MindCraft Academy" 
+               class="img-fluid rounded-3 shadow-lg" 
+               width="800"
+               height="600"
+               loading="eager"
+               style="width: 100%; height: 400px; object-fit: cover;" 
+               onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjYwMCIgdmlld0JveD0iMCAwIDgwMCA2MDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJncmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMGQ2ZWZkO3N0b3Atb3BhY2l0eToxIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojNjYxMGYyO3N0b3Atb3BhY2l0eToxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9InVybCgjZ3JhZCkiLz48dGV4dCB4PSI0MDAiIHk9IjMwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0id2hpdGUiIGZvbnQtc2l6ZT0iNjQiIGZvbnQtZmFtaWx5PSJBcmlhbCIgb3BhY2l0eT0iMC4zIj7wn5qA8L3RleHQ+PC9zdmc+';" />
         </div>
       </div>
     </div>
@@ -57,52 +50,100 @@
 </section>
 
 <main class="container py-5">
-  <div class="d-flex justify-content-between align-items-center mb-3">
+  <div class="section-header-modern">
     <div>
-      <h2 class="h4 mb-0">Cours en vedette</h2>
-      <div class="text-muted small">Sélectionnés pour vous</div>
+      <h2 class="section-title-modern">Cours en vedette</h2>
+      <div class="section-subtitle-modern">Sélectionnés pour vous</div>
     </div>
     <div>
-      <a href="#" class="btn btn-outline-primary">Voir tout</a>
+      <a href="#" class="btn btn-link-modern">Voir tout →</a>
     </div>
   </div>
 
-  <div class="row course-grid g-4">
+  <div class="row course-grid-modern g-4">
     @for (int i = 0; i < Model.Courses.Count; i++)
     {
         var c = Model.Courses[i];
         string imgSrc = c.ImageUrl;
+        string categoryClass = "";
+        
+        // Détecter la catégorie pour le fallback
+        var titleLower = c.Title.ToLower();
+        if (titleLower.Contains("python")) categoryClass = "python";
+        else if (titleLower.Contains("design") || titleLower.Contains("ux")) categoryClass = "design";
+        else if (titleLower.Contains("data") || titleLower.Contains("science") || titleLower.Contains("machine") || titleLower.Contains("learning")) categoryClass = "data";
+        else if (titleLower.Contains("marketing")) categoryClass = "marketing";
+        else if (titleLower.Contains("react")) categoryClass = "react";
+        else if (titleLower.Contains("sql") || titleLower.Contains("database") || titleLower.Contains("bases")) categoryClass = "sql";
+        else if (titleLower.Contains("aws") || titleLower.Contains("cloud")) categoryClass = "aws";
+        else if (titleLower.Contains("node")) categoryClass = "node";
+        else if (titleLower.Contains("angular")) categoryClass = "angular";
+        else if (titleLower.Contains("docker")) categoryClass = "docker";
+        else if (titleLower.Contains("security") || titleLower.Contains("cyber")) categoryClass = "security";
+        else categoryClass = "default";
+        
         try {
             if (!string.IsNullOrEmpty(c.ImageBase)) {
                 var basePathRaw = c.ImageBase.TrimStart('/');
-                var jpgPath = System.IO.Path.Combine(Env.WebRootPath ?? string.Empty, basePathRaw + ".jpg");
-                var svgPath = System.IO.Path.Combine(Env.WebRootPath ?? string.Empty, basePathRaw + ".svg");
+                var webRootPath = Env.WebRootPath ?? string.Empty;
+                var jpgPath = System.IO.Path.Combine(webRootPath, basePathRaw + ".jpg");
+                var svgPath = System.IO.Path.Combine(webRootPath, basePathRaw + ".svg");
                 if (System.IO.File.Exists(jpgPath)) {
                     var fi = new System.IO.FileInfo(jpgPath);
                     if (fi.Length > 20 * 1024) imgSrc = "/" + basePathRaw + ".jpg";
                     else if (System.IO.File.Exists(svgPath)) imgSrc = "/" + basePathRaw + ".svg";
-                    else imgSrc = $"https://picsum.photos/seed/course{c.CourseId}/900/500";
+                    else imgSrc = string.Empty; // Utiliser le fallback JavaScript
                 } else if (System.IO.File.Exists(svgPath)) imgSrc = "/" + basePathRaw + ".svg";
-                else imgSrc = $"https://picsum.photos/seed/course{c.CourseId}/900/500";
+                else imgSrc = string.Empty; // Utiliser le fallback JavaScript
             }
         }
-        catch { imgSrc = $"https://picsum.photos/seed/course{c.CourseId}/900/500"; }
+        catch { imgSrc = string.Empty; }
+
+        // Déterminer le niveau pour le badge
+        var levelClass = c.Level.ToLower().Replace("é", "e").Replace("à", "a");
+        var badgeClass = levelClass.Contains("debutant") ? "beginner" : 
+                        levelClass.Contains("intermediaire") ? "intermediate" : 
+                        levelClass.Contains("avance") ? "advanced" : "beginner";
 
         <div class="col-12 col-md-6 col-lg-4 reveal" style="transition-delay:@(0.05 * i)s">
-          <div class="card course-card h-100" role="article" aria-labelledby="courseTitle@c.CourseId">
-            <div class="position-relative" style="height:180px;">
-              <img src="@imgSrc" loading="lazy" class="course-img" alt="@c.Title"
-                   onerror="this.onerror=null;this.src='https://picsum.photos/seed/fallback@c.CourseId/900/500';this.classList.add('broken')" />
-              <div class="chip">@c.Level</div>
+          <div class="card course-card-modern h-100" role="article" aria-labelledby="courseTitle@c.CourseId">
+            <div class="course-image-wrapper">
+              @if (!string.IsNullOrEmpty(imgSrc) && imgSrc.StartsWith("/"))
+              {
+                <img src="@imgSrc" 
+                     alt="@c.Title - @c.ShortDescription" 
+                     class="img-fluid" 
+                     width="400"
+                     height="200"
+                     loading="lazy"
+                     data-category="@categoryClass"
+                     style="width: 100%; height: 200px; object-fit: cover;" />
+              }
+              else
+              {
+                // Utiliser Unsplash avec seed pour cohérence, mais avec fallback JavaScript
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=250&fit=crop&seed=@(c.CourseId)" 
+                     alt="@c.Title - @c.ShortDescription" 
+                     class="img-fluid" 
+                     width="400"
+                     height="200"
+                     loading="lazy"
+                     data-category="@categoryClass"
+                     style="width: 100%; height: 200px; object-fit: cover;" />
+              }
+              <span class="level-badge @badgeClass">@c.Level</span>
             </div>
-            <div class="card-body">
-              <h5 id="courseTitle@c.CourseId" class="card-title">@c.Title</h5>
-              <p class="card-text small">@c.ShortDescription</p>
+            <div class="card-body course-card-body-modern">
+              <h5 id="courseTitle@c.CourseId" class="course-title-modern">@c.Title</h5>
+              <p class="course-description-modern">@c.ShortDescription</p>
             </div>
-            <div class="card-footer-light">
+            <div class="course-footer-modern">
               <div class="d-flex justify-content-between align-items-center p-3">
-                <div class="d-flex align-items-center gap-2"><div class="text-warning">⭐</div><div class="small">@c.Rating</div></div>
-                <a href="#" class="btn btn-outline-primary btn-sm">Voir le cours</a>
+                <div class="course-rating-modern">
+                  <span class="rating-star">⭐</span>
+                  <span class="rating-value">@c.Rating</span>
+                </div>
+                <a asp-controller="Courses" asp-action="Details" asp-route-id="@c.CourseId" class="btn btn-course-action-modern">Voir le cours</a>
               </div>
             </div>
           </div>
@@ -110,22 +151,41 @@
     }
   </div>
 
-  <section class="mt-5 reveal">
-    <h3 class="h5 mb-3">Ce que disent nos apprenants</h3>
-    <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel">
+  <section class="testimonials-section-modern mt-5 reveal">
+    <h3 class="section-title-modern mb-4">Ce que disent nos apprenants</h3>
+    <div id="testimonialsCarousel" class="carousel slide testimonials-carousel-modern" data-bs-ride="carousel">
       <div class="carousel-inner">
         @for (int i=0;i<Model.Testimonials.Count;i++) {
           var t = Model.Testimonials[i];
           <div class="carousel-item @(i==0?"active":"")">
-            <div class="card border-0 shadow-sm p-3">
-              <div class="d-flex gap-3 align-items-center">
-                <img src="@t.ImageUrl" alt="@t.Name" width="72" height="72" class="rounded" />
-                <div>
-                  <div class="fw-bold">@t.Name</div>
-                  <div class="text-muted small">@t.Role</div>
+            <div class="testimonial-card-modern">
+              <div class="testimonial-header-modern">
+                <div class="testimonial-avatar-modern">
+                  <img src="https://i.pravatar.cc/150?img=@(i + 10)" 
+                       alt="Photo de profil de @t.Name" 
+                       class="rounded-circle" 
+                       width="72"
+                       height="72"
+                       loading="lazy"
+                       style="width: 72px; height: 72px; object-fit: cover; border: 3px solid #0d6efd;"
+                       onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='block';">
+                  <svg width="72" height="72" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+                    <circle cx="36" cy="36" r="36" fill="url(#avatarGrad@(i))"/>
+                    <defs>
+                      <linearGradient id="avatarGrad@(i)" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#0d6efd;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#6610f2;stop-opacity:1" />
+                      </linearGradient>
+                    </defs>
+                    <text x="36" y="42" text-anchor="middle" fill="white" font-size="24" font-weight="bold">@(t.Name.Length > 0 ? t.Name[0].ToString().ToUpper() : "?")</text>
+                  </svg>
+                </div>
+                <div class="testimonial-info-modern">
+                  <div class="testimonial-name-modern">@t.Name</div>
+                  <div class="testimonial-role-modern">@t.Role</div>
                 </div>
               </div>
-              <p class="mt-3 mb-0">“@t.Quote”</p>
+              <p class="testimonial-quote-modern">"@t.Quote"</p>
             </div>
           </div>
         }
@@ -144,6 +204,7 @@
 </main>
 
 @section Scripts {
+  <script src="~/js/image-fallback.js" asp-append-version="true"></script>
   <script>
     (function(){
       const revealEls = document.querySelectorAll('.reveal');

@@ -1,36 +1,145 @@
 ﻿@model E_LearningV3.Models.Content
 
 @{
-    ViewData["Title"] = "Create Content";
+    ViewData["Title"] = "Add Content";
 }
 
-<h1>@ViewData["Title"]</h1>
-<hr />
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white border-bottom">
+                    <h2 class="mb-0">@ViewData["Title"]</h2>
+                    <p class="text-muted small mb-0">Add content to your chapter</p>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-<div class="row">
-    <div class="col-md-6">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="ChapId" />
 
-            <input type="hidden" asp-for="ChapId" /> <!-- bind ChapId from route -->
+                        <div class="form-group mb-4">
+                            <label asp-for="Type" class="form-label fw-semibold">Content Type</label>
+                            <select asp-for="Type" class="form-select" asp-items="ViewBag.TypeList" id="contentTypeSelect">
+                                <option value="">-- Select Type --</option>
+                            </select>
+                            <span asp-validation-for="Type" class="text-danger"></span>
+                        </div>
 
-            <div class="form-group mb-3">
-                <label asp-for="Type" class="control-label"></label>
-                <select asp-for="Type" class="form-control" asp-items="ViewBag.TypeList"></select>
+                        <!-- PDF Upload Section -->
+                        <div class="form-group mb-4" id="pdfUploadSection" style="display: none;">
+                            <label class="form-label fw-semibold">PDF File</label>
+                            <div class="upload-area border-2 border-dashed rounded p-4 text-center" style="border-color: #e5e7eb;">
+                                <input type="file" name="pdfFile" id="pdfFileInput" accept=".pdf" class="d-none" />
+                                <label for="pdfFileInput" class="cursor-pointer">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-muted mb-2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                    <p class="mb-1">Click to upload PDF or drag and drop</p>
+                                    <p class="text-muted small mb-0">PDF files only (max 10MB)</p>
+                                </label>
+                                <div id="fileNameDisplay" class="mt-2 text-primary fw-semibold" style="display: none;"></div>
+                            </div>
+                            <div class="mt-2">
+                                <small class="text-muted">Or enter a path: <code>/uploads/docs/js-intro.pdf</code></small>
+                            </div>
+                        </div>
+
+                        <!-- URL/Text Input Section -->
+                        <div class="form-group mb-4" id="urlInputSection" style="display: none;">
+                            <label asp-for="ContentLink" class="form-label fw-semibold">Content Link / URL</label>
+                            <input asp-for="ContentLink" class="form-control" placeholder="Enter URL or text content" />
+                            <span asp-validation-for="ContentLink" class="text-danger"></span>
+                            <small class="text-muted">For PDFs, you can also enter the path like: /uploads/docs/js-intro.pdf</small>
+                        </div>
+
+                        <div class="form-group d-flex gap-2">
+                            <button type="submit" class="btn btn-primary px-4">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-2">
+                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                    <polyline points="7 3 7 8 15 8"></polyline>
+                                </svg>
+                                Save Content
+                            </button>
+                            <a asp-controller="Courses" asp-action="Edit" asp-route-id="@ViewData["CourseId"]" class="btn btn-outline-secondary px-4">Cancel</a>
+                        </div>
+                    </form>
+                </div>
             </div>
-
-            <div class="form-group mb-3">
-                <label asp-for="ContentLink" class="control-label"></label>
-                <input asp-for="ContentLink" class="form-control" placeholder="URL or Text" />
-            </div>
-
-            <div class="form-group">
-                <input type="submit" value="Save Content" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const typeSelect = document.getElementById('contentTypeSelect');
+            const pdfSection = document.getElementById('pdfUploadSection');
+            const urlSection = document.getElementById('urlInputSection');
+            const pdfFileInput = document.getElementById('pdfFileInput');
+            const fileNameDisplay = document.getElementById('fileNameDisplay');
+
+            function toggleSections() {
+                const selectedType = typeSelect.value;
+                const pdfType = '@((int)E_LearningV3.Models.Content.ContentType.Pdf)';
+                
+                if (selectedType === pdfType) {
+                    pdfSection.style.display = 'block';
+                    urlSection.style.display = 'block';
+                } else {
+                    pdfSection.style.display = 'none';
+                    urlSection.style.display = 'block';
+                }
+            }
+
+            typeSelect.addEventListener('change', toggleSections);
+            toggleSections(); // Initial call
+
+            // File input change handler
+            pdfFileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    fileNameDisplay.textContent = 'Selected: ' + file.name;
+                    fileNameDisplay.style.display = 'block';
+                } else {
+                    fileNameDisplay.style.display = 'none';
+                }
+            });
+
+            // Drag and drop
+            const uploadArea = document.querySelector('.upload-area');
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#0d6efd';
+                uploadArea.style.backgroundColor = 'rgba(13, 110, 253, 0.05)';
+            });
+
+            uploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#e5e7eb';
+                uploadArea.style.backgroundColor = 'transparent';
+            });
+
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.style.borderColor = '#e5e7eb';
+                uploadArea.style.backgroundColor = 'transparent';
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0 && files[0].type === 'application/pdf') {
+                    pdfFileInput.files = files;
+                    fileNameDisplay.textContent = 'Selected: ' + files[0].name;
+                    fileNameDisplay.style.display = 'block';
+                }
+            });
+        });
+    </script>
+    <style>
+        .cursor-pointer { cursor: pointer; }
+        .upload-area:hover { border-color: #0d6efd !important; background-color: rgba(13, 110, 253, 0.02) !important; }
+    </style>
 }

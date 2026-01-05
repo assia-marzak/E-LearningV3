@@ -1,0 +1,127 @@
+@using E_LearningV3.Models
+@{
+    dynamic model = Model;
+    Course course = model.Course;
+    HashSet<int> enrolledIds = model.EnrolledIds ?? new HashSet<int>();
+    bool isFeatured = model.IsFeatured ?? false;
+    bool isNew = model.IsNew ?? false;
+    bool isEnrolled = enrolledIds.Contains(course.CourseId);
+    
+    var enrollmentCount = course.Enrollments?.Count ?? 0;
+    var isPopular = enrollmentCount > 10;
+    var estimatedHours = (course.Chapters?.Count ?? 0) * 2;
+    var level = (course.Chapters?.Count ?? 0) <= 5 ? "Beginner" : 
+                (course.Chapters?.Count ?? 0) <= 10 ? "Intermediate" : "Advanced";
+    var rating = 4.0 + (course.CourseId % 10) * 0.1;
+}
+
+<div class="course-card-browse">
+    <div class="course-image-wrapper">
+        <img src="https://source.unsplash.com/random/400x250/?course,education&sig=@course.CourseId" 
+             alt="@course.CourseName" 
+             class="course-image"
+             onerror="this.src='https://picsum.photos/seed/course@course.CourseId/400/250';">
+        
+        <div class="course-badges">
+            @if (isFeatured)
+            {
+                <span class="course-badge course-badge-featured">⭐ Featured</span>
+            }
+            @if (isPopular)
+            {
+                <span class="course-badge course-badge-bestseller">🔥 Bestseller</span>
+            }
+            @if (isNew)
+            {
+                <span class="course-badge course-badge-new">✨ New</span>
+            }
+            <span class="course-badge course-badge-free">Free</span>
+        </div>
+
+        <button class="course-wishlist-btn" data-course-id="@course.CourseId" title="Add to wishlist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <div class="course-card-body">
+        <h5 class="course-title">@course.CourseName</h5>
+        <p class="course-instructor">by @(course.Professor?.User?.FullName ?? "Unknown")</p>
+        
+        <div class="course-meta">
+            <div class="course-rating">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    if (i <= (int)rating)
+                    {
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    }
+                    else if (i - rating < 1)
+                    {
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    }
+                    else
+                    {
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    }
+                }
+                <span class="rating-value">@rating.ToString("F1")</span>
+                <span class="rating-count">(@(enrollmentCount + course.CourseId))</span>
+            </div>
+        </div>
+
+        <div class="course-details">
+            <span class="course-detail-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                @estimatedHours hours
+            </span>
+            <span class="course-detail-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                @level
+            </span>
+        </div>
+
+        <p class="course-description">@(course.Description.Length > 120 ? course.Description.Substring(0, 120) + "..." : course.Description)</p>
+
+        <div class="course-footer">
+            @if (isEnrolled)
+            {
+                <a asp-controller="Student" asp-action="Learn" asp-route-id="@course.CourseId" class="btn btn-primary btn-sm w-100">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    Continue Learning
+                </a>
+            }
+            else
+            {
+                <form asp-controller="Enrollments" asp-action="Enroll" method="post" class="w-100">
+                    <input type="hidden" name="courseId" value="@course.CourseId" />
+                    <button type="submit" class="btn btn-success btn-sm w-100">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="me-1">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Enroll Now
+                    </button>
+                </form>
+            }
+            <a asp-controller="Courses" asp-action="Details" asp-route-id="@course.CourseId" class="btn btn-outline-secondary btn-sm w-100 mt-2">
+                Preview
+            </a>
+        </div>
+    </div>
+</div>

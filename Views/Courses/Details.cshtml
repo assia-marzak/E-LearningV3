@@ -47,5 +47,143 @@
         </div>
     </div>
 
+    <!-- Quiz Section -->
+    @if (User.IsInRole("Student"))
+    {
+        <div class="quiz-section">
+            <h3>Test Your Knowledge</h3>
+            
+            <!-- Question 1 -->
+            <div class="quiz-question">
+                <p>1. Which keyword is used to declare a constant in C#?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="1" data-answer="static">static</button>
+                    <button class="option-btn" data-question="1" data-answer="readonly">readonly</button>
+                    <button class="option-btn correct-answer" data-question="1" data-answer="const">const</button>
+                    <button class="option-btn" data-question="1" data-answer="fixed">fixed</button>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="quiz-question">
+                <p>2. What is the default value of an int variable in C#?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="2" data-answer="null">null</button>
+                    <button class="option-btn correct-answer" data-question="2" data-answer="0">0</button>
+                    <button class="option-btn" data-question="2" data-answer="-1">-1</button>
+                    <button class="option-btn" data-question="2" data-answer="undefined">undefined</button>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="quiz-question">
+                <p>3. Which access modifier allows access only within the same class?</p>
+                <div class="options">
+                    <button class="option-btn" data-question="3" data-answer="public">public</button>
+                    <button class="option-btn correct-answer" data-question="3" data-answer="private">private</button>
+                    <button class="option-btn" data-question="3" data-answer="protected">protected</button>
+                    <button class="option-btn" data-question="3" data-answer="internal">internal</button>
+                </div>
+            </div>
+
+            <div class="mt-4 text-center">
+                <button id="checkAnswersBtn" class="btn btn-primary btn-lg px-5">Check Answers</button>
+                <div id="quizResult" class="mt-3" style="display: none;"></div>
+            </div>
+        </div>
+    }
 
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const correctAnswers = {
+                1: 'const',
+                2: '0',
+                3: 'private'
+            };
+
+            const optionButtons = document.querySelectorAll('.option-btn');
+            const checkAnswersBtn = document.getElementById('checkAnswersBtn');
+            const quizResult = document.getElementById('quizResult');
+            let selectedAnswers = {};
+
+            // Handle option selection
+            optionButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const questionNum = parseInt(this.dataset.question);
+                    const answer = this.dataset.answer;
+                    
+                    // Remove selected class from other options in the same question
+                    const questionDiv = this.closest('.quiz-question');
+                    questionDiv.querySelectorAll('.option-btn').forEach(b => {
+                        b.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    selectedAnswers[questionNum] = answer;
+                });
+            });
+
+            // Check answers
+            checkAnswersBtn.addEventListener('click', function() {
+                let score = 0;
+                const totalQuestions = Object.keys(correctAnswers).length;
+
+                // Reset all buttons
+                optionButtons.forEach(btn => {
+                    btn.classList.remove('correct-answer', 'incorrect-answer');
+                });
+
+                // Check each question
+                Object.keys(correctAnswers).forEach(questionNum => {
+                    const questionNumInt = parseInt(questionNum);
+                    const correctAnswer = correctAnswers[questionNumInt];
+                    const userAnswer = selectedAnswers[questionNumInt];
+
+                    const questionDiv = document.querySelector(`.quiz-question:nth-child(${questionNumInt})`);
+                    const options = questionDiv.querySelectorAll('.option-btn');
+
+                    options.forEach(btn => {
+                        const answer = btn.dataset.answer;
+                        if (answer === correctAnswer) {
+                            btn.classList.add('correct-answer');
+                        } else if (answer === userAnswer && userAnswer !== correctAnswer) {
+                            btn.classList.add('incorrect-answer');
+                        }
+                    });
+
+                    if (userAnswer === correctAnswer) {
+                        score++;
+                    }
+                });
+
+                // Show result
+                const percentage = Math.round((score / totalQuestions) * 100);
+                let resultClass = 'alert-success';
+                let resultMessage = `Great job! You got ${score} out of ${totalQuestions} correct (${percentage}%)`;
+
+                if (percentage < 50) {
+                    resultClass = 'alert-danger';
+                    resultMessage = `You got ${score} out of ${totalQuestions} correct (${percentage}%). Keep practicing!`;
+                } else if (percentage < 100) {
+                    resultClass = 'alert-warning';
+                    resultMessage = `Good effort! You got ${score} out of ${totalQuestions} correct (${percentage}%).`;
+                }
+
+                quizResult.className = `alert ${resultClass} mt-3`;
+                quizResult.innerHTML = `<strong>${resultMessage}</strong>`;
+                quizResult.style.display = 'block';
+
+                // Disable all buttons after checking
+                optionButtons.forEach(btn => {
+                    btn.disabled = true;
+                });
+                checkAnswersBtn.disabled = true;
+                checkAnswersBtn.textContent = 'Answers Checked';
+            });
+        });
+    </script>
+}
